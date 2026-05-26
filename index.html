@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصل الخامس: مشتقات المركبات الهيدروكربونية</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #090d16 0%, #151f32 100%);
+            --accent-cyan: #00f2fe;
+            --accent-green: #10b981;
+            --accent-purple: #a855f7;
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --card-glass: rgba(21, 31, 50, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --neon-glow: 0 0 25px rgba(0, 242, 254, 0.35);
+            --purple-glow: 0 0 25px rgba(168, 85, 247, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* جزيئات كيميائية جمالية طائرة بالخلفية */
+        .chem-bg-shape {
+            position: absolute;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 50px 30px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(to left, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            font-weight: 300;
+        }
+
+        /* شبكة أزرار الدروس */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto 50px auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* كرت الدرس */
+        .lesson-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--neon-glow), 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .lesson-card:hover::before {
+            opacity: 1;
+        }
+
+        /* كرت الاختبار الشامل الملون بالبنفسجي الفاخر */
+        .comprehensive-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(21, 31, 50, 0.8) 100%) !important;
+            border-color: rgba(168, 85, 247, 0.4) !important;
+        }
+
+        .comprehensive-card:hover {
+            border-color: var(--accent-purple) !important;
+            box-shadow: var(--purple-glow), 0 20px 40px rgba(0,0,0,0.4) !important;
+        }
+
+        .lesson-icon {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover .lesson-icon {
+            transform: rotate(8deg) scale(1.15);
+        }
+
+        .lesson-card h3 {
+            font-size: 1.15rem;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .comprehensive-card h3 {
+            color: var(--accent-purple) !important;
+        }
+
+        .lesson-card p {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* لوحة العرض للملخص والأسئلة */
+        .summary-panel {
+            display: none;
+            max-width: 1150px;
+            margin: 0 auto 50px auto;
+            background: rgba(11, 17, 28, 0.98);
+            bbackdrop-filter: blur(12px);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 32px;
+            padding: 45px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), var(--neon-glow);
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-back, .btn-next-step, .btn-prev-step {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid var(--card-border);
+            padding: 12px 28px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-back:hover, .btn-prev-step:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        /* زر "التالي" المميز جداً */
+        .btn-next-step {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            color: #0f172a;
+            border: none;
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-next-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.5);
+        }
+
+        .summary-title {
+            font-size: 2.2rem;
+            color: var(--accent-cyan);
+            font-weight: 800;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        /* إطار عرض الصورة */
+        .image-viewer {
+            position: relative;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.9);
+            margin-bottom: 40px;
+        }
+
+        .image-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .control-btn:hover {
+            background: var(--accent-cyan);
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+       .image-wrapper {
+    width: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 16px;
+    background: #000;
+    padding: 10px;
+    touch-action: pan-x pan-y;
+}
+
+.summary-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top center;
+}
+        /* تفاعلات وألوان صندوق الأسئلة */
+        .quiz-section {
+            margin-top: 20px;
+            padding-top: 10px;
+        }
+
+        .quiz-section-title {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .question-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .options-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            padding: 14px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: rgba(0, 242, 254, 0.08);
+            border-color: var(--accent-cyan);
+        }
+
+        /* فيدباك الإجابات */
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: var(--accent-green) !important;
+            color: #10b981 !important;
+        }
+
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #f87171 !important;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-green);
+        }
+
+        /* تذييل الصفحة للأسماء المبدعة */
+        footer {
+            text-align: center;
+            max-width: 1300px;
+            margin: 60px auto 20px auto;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        footer h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .students-names {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .student-tag {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: 1px solid var(--card-border);
+            font-weight: 600;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+        }
+
+        .student-tag:hover {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        /* تحسينات الجوال */
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    header {
+        padding: 30px 20px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .summary-panel {
+        padding: 25px 15px;
+    }
+
+    .summary-title {
+        font-size: 1.5rem;
+    }
+
+    .lesson-card {
+        padding: 30px 20px;
+    }
+
+    .lesson-card p {
+        font-size: 1.1rem;
+    }
+
+    .lesson-icon {
+        font-size: 3rem;
+    }
+
+    .panel-nav-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-back,
+    .btn-next-step,
+    .btn-prev-step {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .students-names {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .student-tag {
+        width: 100%;
+        text-align: center;
+    }
+
+    .question-text {
+        font-size: 1rem;
+    }
+
+    .option-btn {
+        font-size: 0.95rem;
+    }
+
+    .image-controls {
+        width: 100%;
+    }
+
+    .control-btn {
+        flex: 1;
+    }
+
+    .summary-image {
+        min-width: 100%;
+    }
+}
+    .site-logo{
+    width: 220px;
+    max-width: 80%;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 18px rgba(0, 242, 254, 0.35));
+    transition: all 0.3s ease;
+}
+
+.site-logo:hover{
+    transform: scale(1.05);
+}
+
+  header p{
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #dbeafe;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(0, 242, 254, 0.35);
+    margin-top: 10px;
+    background: linear-gradient(to left, #00f2fe, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.fancy-title{
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    text-align: center;
+
+    background: linear-gradient(to left, #00f2fe, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+}
+    </style>
+</head>
+<body>
+
+    <!-- أشكال خلفية كيميائية -->
+    <svg class="chem-bg-shape" style="top: 15%; left: 5%; width: 120px; height: 120px;" viewBox="0 0 100 100">
+        <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" stroke="#00f2fe" stroke-width="2" fill="none"/>
+        <line x1="50" y1="5" x2="50" y2="95" stroke="#00f2fe" stroke-width="1"/>
+    </svg>
+    <svg class="chem-bg-shape" style="bottom: 25%; right: 5%; width: 150px; height: 150px;" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" stroke="#10b981" stroke-width="2" fill="none"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="#10b981" stroke-width="1.5"/>
+        <line x1="50" y1="10" x2="50" y2="90" stroke="#10b981" stroke-width="1.5"/>
+    </svg>
+
+    <header>
+        <img src="logo.png" alt="شعار منارة الكيمياء" class="site-logo">
+
+        
+    </header>
+
+    <h2 class="fancy-title">الفصل الخامس: مشتقات المركبات الهيدروكربونية</h2>
+    <br><br>
+    
+
+    <!-- الواجهة الرئيسية -->
+    <main id="main-hub" class="lessons-grid">
+        <div class="lesson-card" onclick="openLesson(1, 'الدرس الأول: هاليدات الألكيل وهاليدات الأريل')">
+            <span class="lesson-icon">🧪</span>
+            <h3>الدرس الأول</h3>
+            <p>هاليدات الألكيل وهاليدات الأريل</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson(2, 'الدرس الثاني: الكحولات والإيثرات والأمينات')">
+            <span class="lesson-icon">⚗️</span>
+            <h3>الدرس الثاني</h3>
+            <p>الكحولات والإيثرات والأمينات</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson(3, 'الدرس الثالث: مركبات الكربونيل')">
+            <span class="lesson-icon">🔬</span>
+            <h3>الدرس الثالث</h3>
+            <p>مركبات الكربونيل</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson(4, 'الدرس الرابع: تفاعلات أخرى للمركبات العضوية')">
+            <span class="lesson-icon">🌡️</span>
+            <h3>الدرس الرابع</h3>
+            <p>تفاعلات أخرى للمركبات العضوية</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson(5, 'الدرس الخامس: درس البوليمرات')">
+            <span class="lesson-icon">🔗</span>
+            <h3>الدرس الخامس</h3>
+            <p>درس البوليمرات</p>
+        </div>
+
+        <!-- كرت الاختبار الشامل مضاف في الأسفل لجميع الأسئلة -->
+        <div class="lesson-card comprehensive-card" onclick="openComprehensiveQuiz()" style="grid-column: 1 / -1;">
+            <span class="lesson-icon">🏆</span>
+            <h3>الاختبار الشامل</h3>
+            <p>اختبر نفسك في جميع الأسئلة والتدريبات لدروس الفصل الخامس كاملة</p>
+        </div>
+    </main>
+
+    <!-- لوحة عرض الملخص والاختبار التحصيلي الخاص بكل درس -->
+    <section id="summary-panel" class="summary-panel">
+        
+        <!-- أزرار التنقل والتحكم بالملخص والأسئلة -->
+        <div class="panel-nav-buttons">
+            <button class="btn-back" id="btn-main-back" onclick="goBack()">✨ خروج للرئيسية</button>
+            <button class="btn-prev-step" id="btn-prev-step" style="display: none;" onclick="showSummaryStep()">⬅️ السابق: عرض الملخص</button>
+            <button class="btn-next-step" id="btn-next-step" onclick="showQuizStep()">التالي: الانتقال للاختبار ➔</button>
+        </div>
+
+        <h2 id="summary-title" class="summary-title">اسم الدرس المختار</h2>
+        <p class="summary-sub" id="summary-subtitle">يمكنكِ تكبير وتصغير ملخص الدرس لتسهيل المراجعة والمذاكرة.</p>
+        
+        <!-- الخطوة 1: استعراض ملخص الصورة -->
+        <div class="image-viewer" id="summary-image-viewer">
+            <div class="image-controls">
+                <button class="control-btn" onclick="adjustZoom(0.2)">🔎 تكبير</button>
+                <button class="control-btn" onclick="adjustZoom(-0.2)">🔍 تصغير</button>
+                <button class="control-btn" onclick="resetZoom()">🔄 إعادة الضبط</button>
+            </div>
+            <div class="image-wrapper">
+                <img id="summary-image" src="" alt="ملخص الدرس" class="summary-image">
+            </div>
+        </div>
+
+        <!-- الخطوة 2: صندوق الأسئلة الديناميكي التفاعلي -->
+        <div class="quiz-section" id="quiz-section" style="display: none;">
+            <h3 class="quiz-section-title" id="quiz-title">📝 أسئلة تحصيلي وتدريبات تفاعلية للدرس</h3>
+            <div id="questions-container"></div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+    <h4>عمل الطالبات:</h4>
+
+    <div class="students-names">
+        <span class="student-tag">سجى الحربي</span>
+        <span class="student-tag">ميس الحربي</span>
+        <span class="student-tag">ميمونة الحربي</span>
+        <span class="student-tag">لانا الحربي</span>
+    </div>
+
+    <br><br>
+    <br><br>
+
+    
+    <div class="students-names">
+        <h4>إشراف المعلمة:</h4>
+        <span class="student-tag">هياء الفريجي</span>
+    <h4>مديرة المدرسة:</h4>
+    <div class="students-names">
+        <span class="student-tag">حنان الحربي</span>
+    </div>
+</footer>
+
+    <script>
+        let currentLessonId = null;
+        let currentZoomScale = 1;
+        let isComprehensiveMode = false;
+
+        // حالة الاختبار النشط لحساب النتيجة النهائية
+        let activeQuizState = {
+            total: 0,
+            answered: 0,
+            correct: 0,
+            questions: []
+        };
+
+        // خريطة أسماء الملفات الافتراضية للدروس الخمسة
+        const defaultImages = {
+            1: "1.jpeg",
+            2: "2.jpeg",
+            3: "3.jpeg",
+            4: "4.jpeg",
+            5: "5.jpeg"
+        };
+
+        // بنك الأسئلة الكامل (46 سؤالاً) منظم برمجياً حسب الدرس
+        const quizzesData = {
+            1: [
+                { q: "س1: ما هي المجموعة الوظيفية في هاليدات الألكيل وهاليدات الأريل؟", options: ["أ) مجموعة الهيدروكسيل (-OH)", "ب) ذرة الهالوجين نفسها (X)", "ج) مجموعة الكربونيل (C=O)", "د) حلقة البنزين"], correct: 1, explanation: "الإجابة الصحيحة هي: ذرة الهالوجين نفسها (X)." },
+                { q: "س2: أي المركبات التالية يُعد مثالاً على هاليدات الأريل؟", options: ["أ) CH3Cl", "ب) C2H5Br", "ج) C6H5Cl (كلورو بنزين)", "د) CH3CH2CH2I"], correct: 2, explanation: "الإجابة الصحيحة هي: ج) C6H5Cl (كلورو بنزين)." },
+                { q: "س3: ما الصيغة العامة لهاليدات الألكيل؟", options: ["أ) R - OH", "ب) R - X", "ج) R - O - R", "د) Ar - X"], correct: 1, explanation: "الجواب الصحيحة هي: ب) R - X." },
+                { q: "س4: إذا ارتبطت ذرة الكربون الحاملة للهالوجين بذرتي كربون أخرى، فإن هاليد الألكيل يصنف بأنه:", options: ["أ) أولي (1°)", "ب) ثنائي التكافؤ", "ج) ثانوي (2°)", "د) ثالثي (3°)"], correct: 2, explanation: "الجواب الصحيح هو: ج) ثانوي (2°)." },
+                { q: "س5: مقارنةً بهاليدات الألكيل، تتميز هاليدات الأريل بأنها:", options: ["أ) أكثر ثباتاً وأقل نشاطاً كيميائياً", "ب) أقل ثباتاً وأكثر نشاطاً كيميائياً", "ج) سريعة الذوبان جداً في الماء", "د) ذات درجات غليان أقل من الألكانات المقابلة"], correct: 0, explanation: "الجواب الصحيح هو: أ) أكثر ثباتاً وأقل نشاطاً كيميائياً." },
+                { q: "س6: ما الاسم الصحيح للمركب CH3CH2Br حسب نظام الـ IUPAC؟", options: ["أ) كلورو ميثان", "ب) برومو إيثان", "ج) يودو بروبان", "د) 2-كلورو بروبان"], correct: 1, explanation: "الجواب الصحيح هو: ب) برومو إيثان." },
+                { q: "س7: تفاعل هاليدات الألكيل مع قاعدة لتكوين الكحولات يُصنف كتفاعل:", options: ["أ) حذف", "ب) إضافة", "ج) إحلال (استبدال)", "د) أكسدة"], correct: 2, explanation: "الجواب الصحيح هو: ج) إحلال (استبدال)." },
+                { q: "س8: أي من الخواص التالية ينطبق على هاليدات الألكيل؟؟", options: ["أ) تذوب في الماء بشكل ممتاز", "ب) درجات غليانها أقل من الألكانات المقابلة", "ج) قليلة الذوبان في الماء وتذوب في المذيبات العضوية", "د) ملونة دائماً باللون الأزرق"], correct: 2, explanation: "الجواب الصحيح هو: ج) قليلة الذوبان في الماء وتذوب في المذيبات العضوية." },
+                { q: "س9: ما هو الاسم النظامي (IUPAC) للمركب التالي: CH3-CHCl-CH3؟", options: ["أ) كلورو بروبان", "ب) 2-كلورو بروبان", "ج) 2-كلورو إيثان", "د) كلورو ميثان"], correct: 1, explanation: "الجواب الصحيح هو: ب) 2-كلورو بروبان." },
+                { q: "س10: أي الهالوجينات التالية يعتبر الأعلى كهروسالبية والأقل حجماً ذرياً عند ارتباطه في الهاليدات؟", options: ["أ) الكلور (Cl)", "ب) البروم (Br)", "ج) اليود (I)", "د) الفلور (F)"], correct: 3, explanation: "الجواب الصحيح هو: د) الفلور (F)." }
+            ],
+            2: [
+                { q: "1) ما المجموعة الوظيفية في الكحولات؟", options: ["أ) NH₂", "ب) OH", "ج) COOH", "د) O"], correct: 1, explanation: "الإجابة الصحيحة: ب) OH." },
+                { q: "2) الصيغة العامة للإيثرات هي:", options: ["أ) ROH", "ب) RNH₂", "ج) ROR′", "د) COOH"], correct: 2, explanation: "الإجابة الصحيحة: ج) ROR′." },
+                { q: "3) أي المركبات التالية يُعد كحولًا؟", options: ["أ) CH₃OH", "ب) CH₃OCH₃", "ج) CH₃NH₂", "د) CH₄"], correct: 0, explanation: "الإجابة الصحيحة: أ) CH₃OH." },
+                { q: "4) سبب ارتفاع درجة غليان الكحولات هو:", options: ["أ) ضعف الروابط", "ب) الروابط الهيدروجينية", "ج) قلة الكتلة", "د) عدم القطبية"], correct: 1, explanation: "الإجابة الصحيحة: ب) الروابط الهيدروجينية." },
+                { q: "5) أي المركبات التالية يُعد إيثرًا؟", options: ["أ) CH₃CH₂OH", "ب) CH₃NH₂", "ج) CH₃OCH₃", "د) CH₄"], correct: 2, explanation: "الإجابة الصحيحة: ج) CH₃OCH₃." },
+                { q: "6) المجموعة الوظيفية في الأمينات هي:", options: ["أ) OH", "ب) NH₂", "ج) COOH", "د) CHO"], correct: 1, explanation: "الإجابة الصحيحة: ب) NH₂." },
+                { q: "7) الإيثانول يُصنف ضمن:", options: ["أ) الإيثرات", "ب) الأمينات", "ج) الكحولات", "د) الأحماض"], correct: 2, explanation: "الإجابة الصحيحة: ج) الكحولات." },
+                { q: "8) أي المركبات التالية أكثر ذوبانًا في الماء؟", options: ["أ) الكحولات", "ب) الإيثرات", "ج) الألكانات", "د) الدهون"], correct: 0, explanation: "الإجابة الصحيحة: أ) الكحولات." },
+                { q: "9) تُستخدم بعض الإيثرات قديمًا في:", options: ["أ) التلوين", "ب) التخدير", "ج) البناء", "د) التبريد"], correct: 1, explanation: "الإجابة الصحيحة: ب) التخدير." },
+                { q: "10) الصيغة العامة للأمينات الأولية:", options: ["أ) ROR′", "ب) RNH₂", "ج) ROH", "د) RCOOH"], correct: 1, explanation: "الإجابة الصحيحة: ب) RNH₂." }
+            ],
+            3: [
+                { q: "1. ما هو الترتيب الذي ترتبط فيه ذرة أكسجين برابطة ثنائية مع ذرة كربون؟", options: ["أ) مجموعة الهيدروكسيل.", "ب) مجموعة الكربونيل.", "ج) مجموعة الأمين.", "د) مجموعة الإيثر."], correct: 1, explanation: "الخيار الصحيح: ب) مجموعة الكربونيل." },
+                { q: "2. أي من المركبات التالية تقع فيها مجموعة الكربونيل في آخر السلسلة؟", options: ["أ) الكيتونات.", "ب) الألدهيدات.", "ج) الإسترات.", "د) الأميدات."], correct: 1, explanation: "الخيار الصحيح: ب) الألدهيدات." },
+                { q: "3. الاسم الشائع للمركب 'ميثانال' هو:", options: ["أ) أسيتالدهيد.", "ب) فورمالدهيد.", "ج) أسيتون.", "د) بنزالدهيد."], correct: 1, explanation: "الخيار الصحيح: ب) فورمالدهيد." },
+                { q: "4. يُعد 'الأسيتون' مثالاً شهيراً على:", options: ["أ) الألدهيدات.", "ب) الأحماض الكربوكسيلية.", "ج) الكيتونات.", "د) الإسترات."], correct: 2, explanation: "الخيار الصحيح: ج) الكيتونات." },
+                { q: "5. ما المقطع الذي يُضاف لنهاية اسم الألكان عند تسمية الأحماض الكربوكسيلية (IUPAC)؟", options: ["أ) -ال.", "ب) -ون.", "ج) -ويك.", "د) -وات."], correct: 2, explanation: "الخيار الصحيح: ج) -ويك." },
+                { q: "6. أي المركبات التالية يعطي الفواكه والأزهار رائحتها العطرية ونكهتها الطبيعية؟", options: ["أ) الأميدات.", "ب) الإسترات.", "ج) الألكانات.", "د) الكيتونات."], correct: 1, explanation: "الخيار الصحيح: ب) الإسترات." },
+                { q: "7. ما هو الاسم الشائع لمركب 'ثنائي أميد حمض الكربونيك' الموجود في الدم والبول؟", options: ["أ) أسيتاميد.", "ب) أسيتامينوفين.", "ج) اليوريا.", "د) بنزالدهيد."], correct: 2, explanation: "الخيار الصحيح: ج) اليوريا." },
+                { q: "8. تُستخدم اليوريا بشكل واسع في صناعة:", options: ["أ) العطور.", "ب) الأسمدة الزراعية.", "ج) المواد اللاصقة فقط.", "د) حفظ العينات الحيوية."], correct: 1, explanation: "الخيار الصحيح: ب) الأسمدة الزراعية." }
+            ],
+            4: [
+                { q: "1. ما نوع التفاعل الذي يحدث عند إضافة ذرات إلى الرابطة الثنائية؟", options: ["أ) حذف", "ب) إضافة", "ج) أكسدة", "د) تكثف"], correct: 1, explanation: "الجواب الصحيح: ب) إضافة." },
+                { q: "2. أي مما يلي يُعد من تفاعلات الاختزال؟", options: ["أ) R-CHO → R-COOH", "ب) R-COOH → R-CH₂OH", "ج) فقد الهيدروجين", "د) تكوين ماء"], correct: 1, explanation: "الجواب الصحيح: ب) R-COOH → R-CH₂OH." },
+                { q: "3. ماذا ينتج من تفاعل حمض كربوكسيلي مع كحول؟", options: ["أ) ألكان", "ب) ألدهيد", "ج) إستر + ماء", "د) كيتون"], correct: 2, explanation: "الجواب الصحيح: ج) إستر + ماء." },
+                { q: "4. أي نوع من التفاعلات يعتمد على فقد الهيدروجين أو اكتساب الأكسجين؟", options: ["أ) إضافة", "ب) حذف", "ج) أكسدة", "د) اختزال"], correct: 2, explanation: "الجواب الصحيح: ج) أكسدة." },
+                { q: "5. في تفاعلات الحذف يحدث:", options: ["أ) إضافة ذرات", "ب) فقد ذرات أو مجموعات", "ج) تكوين ماء فقط", "د) اكتساب الأكسجين"], correct: 1, explanation: "الجواب الصحيح: ب) فقد ذرات أو مجموعات." },
+                { q: "6. صح أم خطأ: تفاعلات التكثف ينتج عنها جزيئات صغيرة مثل الماء.", options: ["صح", "خطأ"], correct: 0, explanation: "الجواب الصحيح: صح." },
+                { q: "7. صح أم خطأ: تفاعلات الإضافة تحدث غالبًا في الألكانات.", options: ["صح", "خطأ"], correct: 1, explanation: "الجواب الصحيح: خطأ." },
+                { q: "8. صح أم خطأ: الاختزال يعني إضافة الهيدروجين أو فقد الأكسجين.", options: ["صح", "خطأ"], correct: 0, explanation: "الجواب الصحيح: صح." },
+                { q: "9. صح أم خطأ: الأكسدة تعني فقد الأكسجين دائمًا.", options: ["صح", "خطأ"], correct: 1, explanation: "الجواب الصحيح: خطأ." },
+                { q: "10. صح أم خطأ: تفاعلات الحذف تؤدي غالبًا إلى تكوين روابط مزدوجة.", options: ["صح", "خطأ"], correct: 0, explanation: "الجواب الصحيح: صح." }
+            ],
+            5: [
+                { q: "1) أي مما يلي يصف البوليمرات بشكل صحيح؟", options: ["a) جزيئات صغيرة بسيطة", "b) جزيئات كبيرة تتكون من وحدات صغيرة متكررة", "c) مركبات أيونية فقط", "d) مركبات فلزية"], correct: 1, explanation: "الإجابة الصحيحة: b) جزيئات كبيرة تتكون من وحدات صغيرة متكررة." },
+                { q: "2) في بلمرة الإضافة ماذا يحدث للرابطة الثنائية؟", options: ["a) تبقى كما هي", "b) تنكسر وتتحول لرابطة مفردة", "c) تتحول لرابطة أيونية", "d) تختفي الذرات"], correct: 1, explanation: "الإجابة الصحيحة: b) تنكسر وتتحول لرابطة مفردة." },
+                { q: "3) أي مما يلي يعد بوليمرًا طبيعيًا؟", options: ["a) البولي إيثيلين", "b) النايلون", "c) السليلوز", "d) PVC"], correct: 2, explanation: "الإجابة الصحيحة: c) السليلوز." },
+                { q: "4) أي البوليمرات يستخدم في الأنابيب وتغطية الأسلاك؟", options: ["a) البولي إيثيلين", "b) البوليستر", "c) بولي فينيل كلوريد PVC", "d) النايلون"], correct: 2, explanation: "الإجابة الصحيحة: c) بولي فينيل كلوريد PVC." },
+                { q: "5) ما سبب انتشار استعمال البوليمرات؟", options: ["a) صعبة التشكيل", "b) قابلة للصدأ", "c) خفيفة وسهلة التشكيل", "d) موصلة للكهرباء"], correct: 2, explanation: "الإجابة الصحيحة: c) خفيفة وسهلة التشكيل." },
+                { q: "6) ماذا ينتج عن بلمرة التكثف غالبًا؟", options: ["a) غاز الأكسجين", "b) جزيء صغير مثل الماء", "c) فلزات", "d) إلكترونات"], correct: 1, explanation: "الإجابة الصحيحة: b) جزيء صغير مثل الماء." },
+                { q: "7) أي من الآتي من خواص البوليمرات؟", options: ["a) قابلة للتآكل بسرعة", "b) عازلة للكهرباء والحرارة", "c) ثقيلة جدًا", "d) تذوب دائمًا في الماء"], correct: 1, explanation: "الإجابة الصحيحة: b) عازلة للكهرباء والحرارة." },
+                { q: "8) المونومر هو:", options: ["a) وحدة بناء صغيرة تكوّن البوليمر", "b) بوليمر مكتمل", "c) عنصر فلزي", "d) مادة مشعة"], correct: 0, explanation: "الإجابة الصحيحة: a) وحدة بناء صغيرة تكوّن البوليمر." }
+            ]
+        };
+
+        // فتح صفحة الدرس والملخص (الخطوة 1)
+        function openLesson(lessonId, title) {
+            currentLessonId = lessonId;
+            currentZoomScale = 1;
+            isComprehensiveMode = false;
+
+            document.getElementById('main-hub').style.display = 'none';
+            const panel = document.getElementById('summary-panel');
+            panel.style.display = 'block';
+            
+            // إعداد العناوين والملخصات
+            document.getElementById('summary-title').innerText = title;
+            document.getElementById('summary-subtitle').style.display = 'block';
+            
+            // تهيئة واجهة الصور
+            const imgElement = document.getElementById('summary-image');
+            imgElement.style.transform = `scale(${currentZoomScale})`;
+            imgElement.src = defaultImages[lessonId];
+
+            // إظهار عناصر الملخص، وإخفاء الأسئلة حالياً
+            showSummaryStep();
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // عرض واجهة الملخص وإخفاء الأسئلة
+        function showSummaryStep() {
+            document.getElementById('summary-image-viewer').style.display = 'flex';
+            document.getElementById('quiz-section').style.display = 'none';
+            
+            document.getElementById('btn-prev-step').style.display = 'none';
+            document.getElementById('btn-next-step').style.display = 'inline-flex';
+            document.getElementById('btn-next-step').innerText = 'التالي: الانتقال للاختبار ➔';
+            document.getElementById('summary-subtitle').style.display = 'block';
+        }
+
+        // عرض واجهة الأسئلة (الخطوة 2)
+        function showQuizStep() {
+            document.getElementById('summary-image-viewer').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            
+            document.getElementById('btn-prev-step').style.display = 'inline-flex';
+            document.getElementById('btn-next-step').style.display = 'none';
+            document.getElementById('summary-subtitle').style.display = 'none';
+
+            // توليد الأسئلة المخصصة للدرس الحالي
+            generateLessonQuestions(currentLessonId);
+        }
+
+        // توليد الأسئلة لدرس محدد
+        function generateLessonQuestions(lessonId) {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = ''; // تفريغ المحتوى السابق
+
+            const questions = quizzesData[lessonId];
+            if (!questions) return;
+
+            document.getElementById('quiz-title').innerText = `📝 أسئلة تحصيلي وتدريبات تفاعلية للدرس`;
+
+            buildQuestionsMarkup(questions, container);
+        }
+
+        // فتح صفحة الاختبار الشامل (كل الأسئلة)
+        function openComprehensiveQuiz() {
+            isComprehensiveMode = true;
+            currentLessonId = null;
+
+            document.getElementById('main-hub').style.display = 'none';
+            const panel = document.getElementById('summary-panel');
+            panel.style.display = 'block';
+
+            // تعديل واجهات العرض للاختبار مباشرة بدون ملخص
+            document.getElementById('summary-title').innerText = "🏆 الاختبار الشامل لجميع دروس الفصل الخامس";
+            document.getElementById('summary-subtitle').style.display = 'none';
+            document.getElementById('summary-image-viewer').style.display = 'none';
+            
+            // إظهار الأسئلة مباشرة وإخفاء أزرار التالي والسابق
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('btn-prev-step').style.display = 'none';
+            document.getElementById('btn-next-step').style.display = 'none';
+
+            // تجميع كل الأسئلة في مصفوفة واحدة وعرضها
+            const container = document.getElementById('questions-container');
+            container.innerHTML = ''; 
+            document.getElementById('quiz-title').innerText = "📝 بنك الأسئلة الشامل (46 سؤالاً تفاعلياً)";
+
+            let allQuestions = [];
+            for (let id in quizzesData) {
+                allQuestions = allQuestions.concat(quizzesData[id]);
+            }
+
+            buildQuestionsMarkup(allQuestions, container);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // كود بناء الأسئلة وعرض خيارات الإجابة
+        function buildQuestionsMarkup(questionsArray, targetContainer) {
+            // تصفير وتهيئة حالة الاختبار النشط لحساب النتيجة
+            activeQuizState.total = questionsArray.length;
+            activeQuizState.answered = 0;
+            activeQuizState.correct = 0;
+            activeQuizState.questions = questionsArray;
+
+            questionsArray.forEach((questionObj, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'question-card';
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = questionObj.q;
+                qCard.appendChild(qText);
+
+                const optsList = document.createElement('div');
+                optsList.className = 'options-list';
+
+                questionObj.options.forEach((optionText, optIndex) => {
+                    const optBtn = document.createElement('button');
+                    optBtn.className = 'option-btn';
+                    optBtn.innerText = optionText;
+                    optBtn.onclick = () => checkQuestionAnswer(optBtn, qIndex, optIndex, questionObj.correct, qCard);
+                    optsList.appendChild(optBtn);
+                });
+
+                qCard.appendChild(optsList);
+
+                // صندوق الشرح التوضيحي الملون
+                const explBox = document.createElement('div');
+                explBox.className = 'explanation-box';
+                explBox.innerText = questionObj.explanation;
+                qCard.appendChild(explBox);
+
+                targetContainer.appendChild(qCard);
+            });
+        }
+
+        // فحص صحة الإجابة وتوفير تقييم لوني فوري
+        function checkQuestionAnswer(selectedBtn, qIndex, selectedIndex, correctIndex, parentCard) {
+            const buttons = parentCard.querySelectorAll('.option-btn');
+            const explanation = parentCard.querySelector('.explanation-box');
+
+            // تجميد إمكانية الضغط على بقية الأزرار بعد الاختيار
+            buttons.forEach(btn => btn.disabled = true);
+
+            // زيادة عدد الأسئلة المجابة
+            activeQuizState.answered++;
+
+            // تلوين الاختيار الصحيح والخاطئ وحساب الدرجة
+            let isCorrect = (selectedIndex === correctIndex);
+            if (isCorrect) {
+                activeQuizState.correct++;
+            }
+
+            buttons.forEach((btn, idx) => {
+                if (idx === correctIndex) {
+                    btn.classList.add('correct'); 
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong'); 
+                }
+            });
+
+            // إظهار التوضيح الكيميائي
+            explanation.style.display = 'block';
+
+            // إذا تم الإجابة على جميع الأسئلة، نقوم بإظهار النتائج النهائية
+            if (activeQuizState.answered === activeQuizState.total) {
+                setTimeout(showQuizResults, 1000); // إظهار النتيجة بعد ثانية من الحل الأخير لمتعة بصرية
+            }
+        }
+
+        // دالة عرض اللوحة النهائية لدرجة الطالب والأسئلة الصحيحة
+        function showQuizResults() {
+            const container = document.getElementById('questions-container');
+            const percent = Math.round((activeQuizState.correct / activeQuizState.total) * 100);
+            
+            // تحديد رسائل التحفيز والوسام بناءً على النسبة المئوية
+            let motivationMessage = "";
+            let trophyEmoji = "";
+            if (percent === 100) {
+                motivationMessage = "درجة كاملة مذهلة! لقد تفوقتِ في الكيمياء بجدارة، عمل استثنائي يستحق الفخر كعادتكِ! 🌟";
+                trophyEmoji = "🏆👑🥇";
+            } else if (percent >= 80) {
+                motivationMessage = "رائعة جداً ومتميزة! نتيجة ممتازة تدل على فهمكِ القوي لدروس الفصل الخامس! ✨";
+                trophyEmoji = "🏅⭐👏";
+            } else if (percent >= 60) {
+                motivationMessage = "عمل جيد ومحاولة طيبة! يمكنكِ قراءة ملخص الدرس الملون وإعادة المحاولة للوصول للدرجة الكاملة! 👍📚";
+                trophyEmoji = "🥈📖🎓";
+            } else {
+                motivationMessage = "محاولة مباركة، لا بأس فالتعلم يبدأ بالمحاولة. راجعي الملخص الكيميائي بتركيز ثم تحدي نفسكِ مجدداً! 💪🔬";
+                trophyEmoji = "📝💡🧪";
+            }
+
+            let resultsHTML = `
+                <div style="animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; text-align: center; background: rgba(255, 255, 255, 0.04); border: 2px solid ${percent >= 80 ? 'var(--accent-green)' : 'var(--accent-cyan)'}; border-radius: 28px; padding: 45px 25px; margin: 20px 0 40px 0; box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0,242,254,0.15);">
+                    <div style="font-size: 5.5rem; margin-bottom: 20px; filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.3));">${trophyEmoji}</div>
+                    <h3 style="font-size: 2.3rem; color: var(--accent-cyan); margin-bottom: 15px; font-weight: 800; text-shadow: 0 0 10px rgba(0,242,254,0.2);">انتهى الاختبار بنجاح!</h3>
+                    <p style="font-size: 1.35rem; color: var(--text-light); max-width: 800px; margin: 0 auto 30px auto; font-weight: 500;">${motivationMessage}</p>
+                    
+                    <!-- عرض النسبة المئوية كحلقة دائرية متوهجة -->
+                    <div style="display: inline-flex; justify-content: center; align-items: center; width: 160px; height: 160px; background: rgba(0,0,0,0.5); border-radius: 50%; border: 8px solid ${percent >= 80 ? 'var(--accent-green)' : 'var(--accent-cyan)'}; font-size: 2.8rem; font-weight: 800; color: white; margin-bottom: 30px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.25); position: relative;">
+                        ${percent}%
+                    </div>
+
+                    <div style="font-size: 1.6rem; font-weight: 700; margin-bottom: 35px; color: var(--text-light);">
+                        الدرجة الكاملة: <span style="color: var(--accent-green); font-size: 2.2rem; text-shadow: 0 0 10px rgba(16,185,129,0.3);">${activeQuizState.correct}</span> من أصل <span style="color: var(--text-dim); font-size: 1.8rem;">${activeQuizState.total}</span>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+                        <button class="control-btn" style="background: var(--accent-cyan); color: #0f172a; font-size: 1.1rem; padding: 14px 35px; border-radius: 14px;" onclick="restartCurrentQuiz()">🔄 إعادة المحاولة</button>
+                        <button class="control-btn" style="background: rgba(255,255,255,0.06); color: white; font-size: 1.1rem; padding: 14px 35px; border-radius: 14px;" onclick="goBack()">🏠 القائمة الرئيسية</button>
+                    </div>
+
+                    <!-- قسم مراجعة الأسئلة مع الإجابات الصحيحة والتوضيحات النموذجية -->
+                    <div style="text-align: right; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 35px; margin-top: 20px;">
+                        <h4 style="font-size: 1.7rem; color: var(--accent-cyan); margin-bottom: 25px; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                            <span>📋</span> مراجعة الأسئلة والإجابات النموذجية الصحيحة:
+                        </h4>
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+            `;
+
+            activeQuizState.questions.forEach((questionObj, index) => {
+                const correctOptionText = questionObj.options[questionObj.correct];
+                resultsHTML += `
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 25px; transition: 0.2s;">
+                        <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-light); margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px;">
+                            <span style="background: rgba(0,242,254,0.1); color: var(--accent-cyan); width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.9rem; flex-shrink: 0; margin-top: 2px;">${index + 1}</span>
+                            <span>${questionObj.q}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); padding: 12px 18px; border-radius: 12px; color: var(--accent-green); font-weight: 700; margin-bottom: 12px; font-size: 1.05rem;">
+                            <span style="font-size: 1.3rem;">✅</span>
+                            <span>الإجابة الصحيحة النموذجية: ${correctOptionText}</span>
+                        </div>
+                        <div style="font-size: 0.95rem; color: var(--text-dim); background: rgba(0,0,0,0.35); padding: 12px 18px; border-radius: 10px; border-left: 3px solid var(--accent-cyan); line-height: 1.5;">
+                            💡 <b>توضيح كيميائي:</b> ${questionObj.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            resultsHTML += `
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = resultsHTML;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // دالة لإعادة تشغيل الكويز الحالي مباشرة
+        function restartCurrentQuiz() {
+            if (isComprehensiveMode) {
+                openComprehensiveQuiz();
+            } else {
+                showQuizStep();
+            }
+        }
+
+        // العودة للرئيسية
+        function goBack() {
+            document.getElementById('summary-panel').style.display = 'none';
+            document.getElementById('main-hub').style.display = 'grid';
+            currentLessonId = null;
+            isComprehensiveMode = false;
+        }
+
+        // أدوات التحكم بالتكبير والتصغير لصور الملخصات
+        function adjustZoom(amount) {
+            currentZoomScale += amount;
+            if (currentZoomScale < 0.5) currentZoomScale = 0.5;
+            if (currentZoomScale > 3.0) currentZoomScale = 3.0;
+
+            document.getElementById('summary-image').style.transform = `scale(${currentZoomScale})`;
+        }
+
+        function resetZoom() {
+            currentZoomScale = 1;
+            document.getElementById('summary-image').style.transform = `scale(${currentZoomScale})`;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
